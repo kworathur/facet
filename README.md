@@ -1,6 +1,8 @@
 [![Pipeline](https://github.com/kworathur/facet/actions/workflows/pipeline.yaml/badge.svg)](https://github.com/kworathur/quaid-backend/actions/workflows/pipeline.yaml)
 
-<img styles="align: center; max-width: 100px" src="docs/facet_logo.png"/>
+<p align="center">
+  <img src="docs/facet_logo.png" width="400" alt="Facet logo" />
+</p>
 <hr />
 
 > **Note(2026-12-23)**: **quaid-backend** is now **facet**. Much of the ID verification logic (e.g. address liveness) has been carried over into facet.
@@ -17,6 +19,6 @@ The original motivation for this project came from reports of financial aid frau
 
 Facet is a microservices application built with the following goals in mind:
 
-- **Cloud agnostic**: the previous iteration of this app was built with AWS SAM for faster development cycles. This iteration avoids being locked into a specific cloud provider by using open-source tooling like Docker, Terraform, and RabbitMQ. This makes the app easier to self-host and provides a level of insulation against future deprecations of managed services like SAM.
+- **Cloud agnostic**: the previous iteration of this app (quaid-backend) was built with AWS SAM for faster development cycles. This iteration avoids being locked into a specific cloud provider by using open-source tooling like Docker, Terraform, and RabbitMQ. This makes the app easier to self-host and provides a level of insulation against future deprecations of managed services like SAM.
 - **Secure**: all challenges are stored encrypted in an object store, and can only be decrypted with an owner's secret key, which we do not store anywhere. At the data layer, permissions are stored in a relational database to ensure consistency. Users are given the ability to export challenges as Python scripts/SQL queries they can run in their environment, so that they do not need to give facet access to their user's confidential data.
 - **Scalable**: the infrastructure should scale to serve thousands of concurrent requests to perform checks or decrypt challenges, and can also be scaled in to zero during periods of inactivity.
