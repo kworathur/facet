@@ -1,6 +1,6 @@
 [![Pipeline](https://github.com/kworathur/facet/actions/workflows/pipeline.yaml/badge.svg)](https://github.com/kworathur/quaid-backend/actions/workflows/pipeline.yaml)
 
-<img styles="align: center; width: 200px" src="docs/facet_logo.png"/>
+<img styles="align: center; max-width: 100px" src="docs/facet_logo.png"/>
 <hr />
 
 > **Note(2026-12-23)**: **quaid-backend** is now **facet**. Much of the ID verification logic (e.g. address liveness) has been carried over into facet.
