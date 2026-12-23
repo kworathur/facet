@@ -1,12 +1,26 @@
-[![Pipeline](https://github.com/kworathur/quaid-backend/actions/workflows/pipeline.yaml/badge.svg)](https://github.com/kworathur/quaid-backend/actions/workflows/pipeline.yaml)
+[![Pipeline](https://github.com/kworathur/facet/actions/workflows/pipeline.yaml/badge.svg)](https://github.com/kworathur/quaid-backend/actions/workflows/pipeline.yaml)
 
-# Background Checks API
+<p align="center">
+  <img src="docs/facet_logo.png" width="400" alt="Facet logo" />
+</p>
+<hr />
 
-Higher education institutions struggle to ensure that financial aid money goes in the right hands. The U.S. Department of Education found [**over 40$ million in loans**](https://www.ed.gov/about/news/press-release/us-department-of-education-fights-fraud-student-aid-protect-american-taxpayer) issued to ineligible recipients in 2025 alone. Community colleges are the hardest hit by financial aid fraud, with institutions in California disbursing [**over 7.6$ million dollars to fraudulent identities**](https://er.educause.edu/articles/sponsored/2025/2/fighting-financial-aid-fraud-in-higher-education) in the first three quarters of 2024.
+> **Note(2026-12-23)**: **quaid-backend** is now **facet**. Much of the ID verification logic (e.g. address liveness) has been carried over into facet.
 
-Campuses across the country rely on Student Information Systems (SIS) (e.g. Ellucian Banner) to track enrollment, coordinate aid payouts, among many other functions. Once in the system, a "student" can apply for financial aid, receive student discounts, and apply for loans without ever intending to attend classes. Quaid ("Qualified Aid") is a direct solution to this glaring issue in legacy systems, allowing for institutions to keep using their systems while tapping into the robust ID verification features of this project. Notably, this tool can integrate with learning management systems (LMSes) to perform behavioral analytics on an instutition's students to increase fraud detection coverage.
+Facet lets you build **custom, shareable** ID verification challenges. Docs can be found at {link TBD}.
 
-## Documentation
+## Motivation
 
-- [Fraud detection API documentation](https://www.docs.quaid-ai.com)
+The original motivation for this project came from reports of financial aid fraud impacting community colleges ([link](https://www.ed.gov/about/news/press-release/us-department-of-education-fights-fraud-student-aid-protect-american-taxpayer)). Once in a school's system, a "student" could apply for financial aid/loans and receive real money without ever intending to attend classes. This vulnerability comes from schools not being able to integrate more advanced ID verification schemes (like those that monitor behavioral patterns over a period of time) to catch fraud. With the proliferation of agent-based attacks, having a network of defenders that share robust ID verification challenges can be a strong defense.
 
+## Architecture
+
+<p align="center">
+  <img src="docs/facet_architecture.png" alt="Facet's system design" />
+</p>
+
+Facet is a microservices application built with the following goals in mind:
+
+- **Cloud agnostic**: the previous iteration of this app (quaid-backend) was built with AWS SAM for faster development cycles. This iteration avoids being locked into a specific cloud provider by using open-source tooling like Docker, Terraform, and RabbitMQ. This makes the app easier to self-host and provides a level of insulation against breaking changes in managed services (e.g. deprecation).
+- **Secure**: all challenges are stored encrypted in an object store, and can only be decrypted with an owner's secret key, which we do not store anywhere. At the data layer, permissions are stored in a relational database to ensure consistency. Users are given the ability to export challenges as Python scripts/SQL queries they can run in their environment, so that they do not need to give facet access to their user's confidential data.
+- **Scalable**: the infrastructure should scale to serve thousands of concurrent requests to perform checks or decrypt challenges, and can also be scaled in to zero during periods of inactivity.
