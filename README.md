@@ -15,7 +15,9 @@ The original motivation for this project came from reports of financial aid frau
 
 ## Architecture
 
-![Facet's system design](docs/facet_architecture.png)
+<p align="center">
+  <img src="docs/facet_architecture.png" alt="Facet's system design" />
+</p>
 
 Facet is a microservices application built with the following goals in mind:
 
