@@ -11,7 +11,7 @@ Facet lets you build **custom, shareable** ID verification challenges. Docs can 
 
 ## Motivation
 
-The original motivation for this project came from reports of financial aid fraud impacting community colleges ([link](https://www.ed.gov/about/news/press-release/us-department-of-education-fights-fraud-student-aid-protect-american-taxpayer)). Once in a school's system, a "student" could apply for financial aid/loans and receive real money without ever intending to attend classes.
+The original motivation for this project came from reports of financial aid fraud impacting community colleges ([link](https://www.ed.gov/about/news/press-release/us-department-of-education-fights-fraud-student-aid-protect-american-taxpayer)). Once in a school's system, a "student" could apply for financial aid/loans and receive real money without ever intending to attend classes. This vulnerability comes from schools not being able to integrate more advanced ID verification schemes (like those that monitor behavioral patterns over a period of time) to catch fraud. With the proliferation of agent-based attacks, having a network of defenders that share robust ID verification challenges can be a strong defense.
 
 ## Architecture
 
