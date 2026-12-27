@@ -5,13 +5,13 @@
 </p>
 <hr />
 
-> **Note(2026-12-23)**: **quaid-backend** is now **facet**. Much of the ID verification logic (e.g. address liveness) has been carried over into facet.
+> **Note(2026-12-23)**: **quaid-backend** is now **facet**. The address liveness checks has been carried over into facet as one of the rules that can be part of a challenge.
 
 Facet lets you build **custom, shareable** ID verification challenges. Docs can be found at {link TBD}.
 
 ## Motivation
 
-This project was motivated by the increase in financial aid fraud in U.S. community colleges and universities ([link](https://www.ed.gov/about/news/press-release/us-department-of-education-fights-fraud-student-aid-protect-american-taxpayer)). Once in a school's system, a "student" could apply for financial aid/loans and receive real money without ever intending to attend classes. This vulnerability comes from schools not being able to integrate more advanced ID verification schemes (like those that monitor behavioral patterns over a period of time) to catch fraud. With the proliferation of agent-based attacks, having a network of defenders that share robust ID verification challenges can provide a much stronger defense.
+This project was motivated by the increase in financial aid fraud in U.S. community colleges and universities ([link](https://www.ed.gov/about/news/press-release/us-department-of-education-fights-fraud-student-aid-protect-american-taxpayer)). Once in a school's system of record, a "student" can apply for financial aid/loans and receive real money without ever intending to attend classes. This abuse happens in part because legacy systems do not offer a straightforward path to integrate more advanced ID verification schemes (like those that monitor behavioral patterns over a period of time) to catch fraud. With the proliferation of agent-based attacks, having a network of defenders that share robust ID verification challenges is a first step towards more robust defenses against ID spoofing and fraud.
 
 ## Architecture
 
