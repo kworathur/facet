@@ -1,0 +1,219 @@
+openapi: 3.2.0
+info:
+  title: Challenges API
+  description: |-
+    Challenges describe a set of rules for verifying the identity of users.
+
+    Features:
+      - Supports address liveness checks, captchas, geo-location checks
+      - Export challenges as scripts that run in customer environments with minimal integration
+
+  version: 0.1.0
+  license:
+    name: MIT
+    url: https://opensource.org/license/MIT
+servers:
+  - url: https://facet.com/api/v1/challenges
+tags:
+  - name: challenge
+    description: A set of rules for verifying a user's identity
+  - name: rule
+    description: A boolean condition used in authenticating a user
+security:
+  - ApiKeyAuth: []
+paths:
+  /challenges:
+    get:
+      tags:
+        - challenge
+      summary: Get a paginated list of challenges
+      operationId: listChallenges
+      parameters:
+        - in: query
+          name: offset
+          description: offset for retrieving search results
+          required: false
+          schema:
+            type: integer
+            format: int64
+            example: 5
+            minimum: 0
+
+        - in: query
+          name: limit
+          description: number of results per page
+          required: false
+          schema:
+            type: integer
+            format: int64
+            example: 25
+            minimum: 1
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Challenge'
+                  pagination:
+                    $ref: '../common/api.yaml#/components/schemas/PaginationParams'
+                  links:
+                    $ref: '../common/api.yaml#/components/schemas/PaginationLinks'
+        '400':
+          description: offset out of bounds
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '../common/api.yaml#/components/schemas/Error'
+    post:
+      tags:
+        - challenge
+      summary: Create a new challenge
+      operationId: createNewChallenge
+      requestBody:
+        content:
+          application/octet-stream:
+            schema:
+              $ref: '#/components/schemas/Challenge'
+
+      responses:
+        '200':
+          description: New challenge created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../common/api.yaml#/components/schemas/BaseApiResponse'
+              example:
+                status: 'success'
+                statusCode: 200
+                message: '/challenges/55'
+        '400':
+          description: invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '../common/api.yaml#/components/schemas/Error'
+              examples:
+                AddressMistmach:
+                  value:
+                    status: 'error'
+                    statusCode: 400
+                    error:
+                      code: BAD_REQUEST
+                      message: Level of study CONTINUING_challenge is not valid
+        '409':
+          description: challenge with this ruleset already exists
+          content:
+            application/json:
+              schema:
+                $ref: '../common/api.yaml#/components/schemas/Error'
+              examples:
+                AddressMistmach:
+                  value:
+                    status: 'error'
+                    statusCode: 409
+                    error:
+                      code: CONFLICT
+                      message: A challenge with this ruleset already exists
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '../common/api.yaml#/components/schemas/Error'
+
+  /challenges/{challengeId}:
+    get:
+      tags:
+        - challenge
+      summary: Find challenge by identifier.
+      description: Returns a single challenge.
+      operationId: getChallengeById
+      parameters:
+        - name: challengeId
+          in: path
+          description: ID of challenge to return
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Challenge'
+        '404':
+          description: challenge not found with provided ID
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '../common/api.yaml#/components/schemas/Error'
+
+  /challenges/{challengeId}/export:
+    post:
+      tags:
+        - challenge
+      summary: Export a challenge to a script (Python, SQL).
+      operationId: exportChallenge
+      parameters:
+        - name: challengeId
+          in: path
+          description: ID of challenge to export
+          required: true
+          schema:
+            type: integer
+            format: int64
+            example: 55
+      requestBody:
+        content:
+          application/octet-stream:
+            schema:
+              type: object
+              properties:
+                consentStatus:
+                  type: boolean
+              required:
+                - consentStatus
+            example:
+              consentStatus: true
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '../common/api.yaml#/components/schemas/BaseApiResponse'
+              example:
+                status: 'success'
+                statusCode: 200
+                message: 'exported challenge can be found at'
+        '400':
+          description: challenge export format not supported
+        '404':
+          description: challenge with provided ID not found
+        default:
+          description: default error response
+          content:
+            application/json:
+              schema:
+                $ref: '../common/api.yaml#/components/schemas/Error'
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    Challenge:
+      type: object
